@@ -298,6 +298,16 @@ body.idle #fs{opacity:0;pointer-events:none}
 .intro .rise{animation-delay:calc(var(--n)*.35s + 2.9s)!important}
 body.intro-on #brand{opacity:0}
 #brand{transition:opacity .6s}
+
+/* live open/closed badge */
+#openst{position:absolute;top:26px;left:72px;z-index:5;display:flex;align-items:center;gap:16px;font-family:var(--body);font-size:36px;font-weight:800;color:#fff;padding:10px 30px 10px 26px;border-radius:999px;background:rgba(10,30,90,.55);border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(5,20,70,.4);backdrop-filter:blur(6px)}
+#openst b{width:22px;height:22px;border-radius:50%;flex:none}
+#openst.open{border-color:rgba(46,224,120,.85)}
+#openst.open b{background:#2ee078;box-shadow:0 0 0 0 rgba(46,224,120,.7);animation:livepulse 1.6s ease-out infinite}
+#openst.closed{border-color:rgba(255,110,110,.85)}
+#openst.closed b{background:#ff5a5a}
+#openst small{font-size:28px;font-weight:600;opacity:.9}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(46,224,120,.75)}100%{box-shadow:0 0 0 18px rgba(46,224,120,0)}}
 </style>
 
 <div id="stage">
@@ -408,6 +418,7 @@ body.intro-on #brand{opacity:0}
 </section>
 
 <div id="seam"><b></b><b></b></div><div id="lineH"></div><div id="ring"></div><div id="diag"></div>
+<div id="openst" aria-live="polite"><b></b><span></span></div>
 <div id="brand"><img src="img/logo_hd.png" alt="הידברות שופס"></div>
 <div id="dots"></div>
 <div id="bar"><i></i></div>
@@ -451,6 +462,26 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(idx+1);else 
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wl)lock()});
 let it;function wake(){document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),2500)}
 ['mousemove','mousedown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake));wake();
+}
+
+{
+const el=document.getElementById('openst'),txt=el.querySelector('span');
+const tz='Asia/Jerusalem';
+function parts(d){const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return o}
+function heb(d){const o={};new Intl.DateTimeFormat('en-u-ca-hebrew',{timeZone:tz,day:'numeric',month:'long'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return [o.month,+o.day]}
+const YT=[['Tishri',1],['Tishri',2],['Tishri',10],['Tishri',15],['Tishri',22],['Nisan',15],['Nisan',21],['Sivan',6]];
+function isYomTov(d){try{const [m,dd]=heb(d);return YT.some(([M,D])=>M===m&&D===dd)}catch(e){return false}}
+function update(){const now=new Date(),p=parts(now),mins=(+p.hour)*60+(+p.minute),day=p.weekday;
+ const tomorrow=new Date(now.getTime()+864e5);
+ let open=null,close=null;
+ if(day==='Sat'||isYomTov(now)){}
+ else if(day==='Fri'||isYomTov(tomorrow)){open=600;close=840}
+ else{open=600;close=1140}
+ const isOpen=open!==null&&mins>=open&&mins<close;
+ const hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ el.className=isOpen?'open':'closed';
+ txt.innerHTML=isOpen?'פתוח כעת <small>· עד '+hh(close)+'</small>':'סגור כעת';}
+update();setInterval(update,30000);
 }
 </script>
 </body>
