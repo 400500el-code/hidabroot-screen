@@ -308,6 +308,29 @@ body.intro-on #brand{opacity:0}
 #openst.closed b{background:#ff5a5a}
 #openst small{font-size:28px;font-weight:600;opacity:.9}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(46,224,120,.75)}100%{box-shadow:0 0 0 18px rgba(46,224,120,0)}}
+
+/* countdown states */
+#openst.soon{border-color:rgba(120,190,255,.9)}
+#openst.soon b{background:#ffd75e;animation:livepulse2 2s ease-out infinite}
+#openst.closing{border-color:rgba(255,160,60,.95);background:rgba(120,50,0,.55)}
+#openst.closing b{background:#ff9a2e;animation:livepulse3 1.4s ease-out infinite}
+#openst.closing.urgent{border-color:#ff7a1a;background:rgba(150,45,0,.7)}
+#openst.closing.urgent b{animation-duration:.8s}
+@keyframes livepulse2{0%{box-shadow:0 0 0 0 rgba(255,215,94,.7)}100%{box-shadow:0 0 0 16px rgba(255,215,94,0)}}
+@keyframes livepulse3{0%{box-shadow:0 0 0 0 rgba(255,154,46,.8)}100%{box-shadow:0 0 0 18px rgba(255,154,46,0)}}
+/* news ticker swallowed by the logo */
+#brand{height:108px;padding:11px 26px;bottom:30px;z-index:6}
+#brand.gulp{animation:gulp .5s ease-out}
+@keyframes gulp{0%{box-shadow:0 12px 34px rgba(5,20,70,.5),0 0 0 3px rgba(255,214,110,.85)}40%{box-shadow:0 12px 34px rgba(5,20,70,.5),0 0 0 6px #ffe9a8,0 0 40px 10px rgba(255,214,110,.75);transform:scale(1.035)}100%{box-shadow:0 12px 34px rgba(5,20,70,.5),0 0 0 3px rgba(255,214,110,.85);transform:none}}
+#ticker{position:absolute;left:300px;right:360px;bottom:44px;height:80px;z-index:5;border-radius:0 40px 40px 0;overflow:hidden;background:linear-gradient(180deg,rgba(8,26,84,.88),rgba(5,18,62,.92));border:3px solid rgba(255,214,110,.75);border-left:none;box-shadow:0 10px 30px rgba(5,20,70,.45);-webkit-mask:linear-gradient(to left,transparent 0,#000 140px);mask:linear-gradient(to left,transparent 0,#000 140px);transition:opacity .6s}
+#ticker .track{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;direction:ltr;white-space:nowrap;will-change:transform}
+#ticker .msg{direction:rtl;font-family:var(--body);font-size:40px;font-weight:800;color:#fff;padding:0 36px}
+#ticker .sep{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#ffd75e 55%,#e9a92a);box-shadow:0 0 14px rgba(255,214,110,.8)}
+body.intro-on #ticker{opacity:0}
+#dots{bottom:72px}
+#ticker{right:420px}
+.slide{padding-bottom:150px}
+.film{padding-bottom:150px}
 </style>
 
 <div id="stage">
@@ -419,6 +442,7 @@ body.intro-on #brand{opacity:0}
 
 <div id="seam"><b></b><b></b></div><div id="lineH"></div><div id="ring"></div><div id="diag"></div>
 <div id="openst" aria-live="polite"><b></b><span></span></div>
+<div id="ticker"><div class="track"><span class="msg">ברוכים הבאים להידברות שופס, סניף פתח תקווה, רחוב הרצל 34</span><i class="sep"></i><span class="msg">ספרי יהדות · יודאיקה · מתנות · משחקים לילדים, הכול במקום אחד</span><i class="sep"></i><span class="msg">ארון הפלא, הלהיט של השבת, רק 350 ש״ח</span><i class="sep"></i><span class="msg">התחברו לקבוצת הוואטסאפ שלנו וקבלו עדכונים ומבצעים מיוחדים</span><i class="sep"></i><span class="msg">שעות פתיחה: א׳–ה׳ <bdi dir="ltr">10:00–19:00</bdi> · שישי וערבי חג <bdi dir="ltr">10:00–14:00</bdi></span><i class="sep"></i><span class="msg">ברוכים הבאים להידברות שופס, סניף פתח תקווה, רחוב הרצל 34</span><i class="sep"></i><span class="msg">ספרי יהדות · יודאיקה · מתנות · משחקים לילדים, הכול במקום אחד</span><i class="sep"></i><span class="msg">ארון הפלא, הלהיט של השבת, רק 350 ש״ח</span><i class="sep"></i><span class="msg">התחברו לקבוצת הוואטסאפ שלנו וקבלו עדכונים ומבצעים מיוחדים</span><i class="sep"></i><span class="msg">שעות פתיחה: א׳–ה׳ <bdi dir="ltr">10:00–19:00</bdi> · שישי וערבי חג <bdi dir="ltr">10:00–14:00</bdi></span><i class="sep"></i></div></div>
 <div id="brand"><img src="img/logo_hd.png" alt="הידברות שופס"></div>
 <div id="dots"></div>
 <div id="bar"><i></i></div>
@@ -477,11 +501,28 @@ function update(){const now=new Date(),p=parts(now),mins=(+p.hour)*60+(+p.minute
  if(day==='Sat'||isYomTov(now)){}
  else if(day==='Fri'||isYomTov(tomorrow)){open=600;close=840}
  else{open=600;close=1140}
+ const secs=mins*60+(+(new Intl.DateTimeFormat('en-US',{timeZone:tz,second:'2-digit'}).format(now)));
  const isOpen=open!==null&&mins>=open&&mins<close;
  const hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
- el.className=isOpen?'open':'closed';
- txt.innerHTML=isOpen?'פתוח כעת <small>· עד '+hh(close)+'</small>':'סגור כעת';}
-update();setInterval(update,30000);
+ const left=t=>Math.max(1,Math.ceil((t*60-secs)/60));
+ const say=(n,w)=>n===1?'נשארה דקה אחת ל'+w:'נשארו '+n+' דקות ל'+w;
+ if(isOpen&&close-mins<=60){const n=left(close);el.className='closing'+(n<=10?' urgent':'');txt.textContent=say(n,'סגירה')}
+ else if(isOpen){el.className='open';txt.innerHTML='פתוח כעת <small>· עד '+hh(close)+'</small>'}
+ else if(open!==null&&mins<open&&open-mins<=60){el.className='soon';txt.textContent=say(left(open),'פתיחה')}
+ else{el.className='closed';txt.textContent='סגור כעת'}}
+update();setInterval(update,15000);
+}
+
+{
+const tk=document.getElementById('ticker'),tr=tk.querySelector('.track'),brand=document.getElementById('brand');
+const SPEED=130;let half=0,t0=performance.now(),seps=[],last=new WeakMap();
+function measure(){half=tr.scrollWidth/2;seps=[...tr.querySelectorAll('.sep')]}
+function frame(now){if(!half)measure();const x=((now-t0)/1000*SPEED)%half;tr.style.transform=`translateX(${-x}px)`;
+ const edge=brand.getBoundingClientRect().right-20;
+ for(const s of seps){const r=s.getBoundingClientRect().left;const was=last.get(s);last.set(s,r);if(was!==undefined&&was>edge&&r<=edge&&!document.body.classList.contains('intro-on')){brand.classList.remove('gulp');void brand.offsetWidth;brand.classList.add('gulp')}}
+ requestAnimationFrame(frame)}
+document.fonts&&document.fonts.ready.then(measure);addEventListener('resize',measure);
+requestAnimationFrame(frame);
 }
 </script>
 </body>
