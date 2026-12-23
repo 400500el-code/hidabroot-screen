@@ -408,6 +408,12 @@ body.intro-on #ticker{opacity:0}
 .price.stamp .seal:after{animation:sealripple 1s ease-out .2s both}
 @keyframes stamp{0%{opacity:0;transform:rotate(-6deg) scale(2.3)}60%{opacity:1;transform:rotate(-6deg) scale(.94)}100%{opacity:.9;transform:rotate(-6deg) scale(1)}}
 @keyframes sealripple{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+
+.card .titlepic{background:radial-gradient(circle at 50% 30%,#2b5ee0,#0d2d8c 70%);border:3px solid #ffd75e;box-shadow:inset 0 0 40px rgba(255,214,110,.25)}
+.tp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;text-align:center}
+.tp1{font-family:var(--display);font-size:92px;line-height:1;color:#fff}
+.tp2{font-family:var(--display);font-size:92px;line-height:1;color:#ffd75e;text-shadow:0 0 24px rgba(255,214,110,.5)}
+.tp3{margin-top:14px;font-size:28px;font-weight:800;color:#2a1300;background:linear-gradient(90deg,var(--flame),#ffd75e);border-radius:30px;padding:4px 20px}
 </style>
 
 <div id="stage">
@@ -481,7 +487,7 @@ body.intro-on #ticker{opacity:0}
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
 <div class="card cut" style="--i:1"><div class="pic"><img src="cut/yagel.png" alt=""></div><div><div class="name">יגל ליבי על התורה</div><div class="note">הרב יגאל כהן</div></div><div class="price">65<i>ש״ח</i></div></div>
 <div class="card cut" style="--i:2"><div class="pic"><img src="cut/legimot.png" alt=""></div><div><div class="name">לגימות של השראה</div><div class="note">הרב יצחק פנגר</div></div><div class="price">69<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:3"><div class="pic"><img src="cut/shalosh.png" alt=""></div><div><div class="name">שלוש נקודות ולחתונה</div><div class="note">הרב אבנר קוואס</div></div><div class="price">59<i>ש״ח</i></div></div>
+<div class="card" style="--i:3"><div class="pic titlepic"><div class="tp"><span class="tp1">חיים</span><span class="tp2">באמונה</span></div></div><div><div class="name">חיים באמונה</div><div class="note">הרב חיים זאיד</div></div><div class="price">129<i>ש״ח</i></div></div>
 <div class="card cut" style="--i:4"><div class="pic"><img src="cut/zohar.png" alt=""></div><div><div class="name">ספר הזוהר הקדוש השלם</div><div class="note">כל חלקי הזוהר</div></div><div class="price">169<i>ש״ח</i></div></div>
 </div>
 </section>
