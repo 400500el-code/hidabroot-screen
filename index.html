@@ -352,15 +352,71 @@ body.intro-on #ticker{opacity:0}
 @keyframes shelfsweep{from{left:-320px}to{left:110%}}
 .stag{top:-22px;right:40px;font-size:40px;padding:8px 30px}
 .slide.on .stag{animation:tagpop .8s cubic-bezier(.2,1.8,.4,1) 3.5s both}
+
+/* ===== v6: bags logo, pile, gift box, shabbat table, gold stamp ===== */
+.plaque .lg{position:relative;width:1040px;height:212.2px}
+.plaque .lg img{position:absolute;display:block;height:auto}
+.plaque .ltext{left:0;top:0;width:825.1px!important}
+.slide.on .plaque .lg img{animation:none}
+.slide.on .plaque .lg img.bag{animation:bagin .95s cubic-bezier(.25,1.15,.45,1) both;animation-delay:calc(var(--n)*.13s + 1.25s)}
+@keyframes bagin{0%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(1.7)}70%{opacity:1;transform:translate(0,0) rotate(0) scale(.92)}100%{opacity:1;transform:none}}
+.slide.on .plaque .lg img.cursor{animation:curpop .6s cubic-bezier(.3,1.8,.5,1) 2.25s both}
+@keyframes curpop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:none}}
+.slide.on .plaque .lg img.ltext{animation:write 1s cubic-bezier(.6,0,.2,1) 2.5s both}
+@keyframes write{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.slide.on .plaque .lg{animation:breathe2 4s ease-in-out 3.8s infinite}
+.intro .shine{animation-delay:3.4s,4s!important}
+.slide.on.intro .gline{animation-delay:3.9s}
+.intro .rise{animation-delay:calc(var(--n)*.35s + 4.3s)!important}
+.slide.on .plaque .gl{animation-delay:3.6s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+/* zamir: books fall into a pile, then spread to their cards */
+.slide.on .pile .card{animation:fadein .7s 2.9s both}
+.pile .pic img{opacity:0}
+.pile.done .pic img{opacity:1}
+.pclone{position:absolute;left:0;top:0;z-index:4;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55));pointer-events:none}
+/* kids: gift box */
+.slide.on .gifts .card{animation:none;opacity:0}
+.gbox{position:absolute;left:50%;bottom:190px;width:440px;height:330px;margin-left:-220px;z-index:4;opacity:0;pointer-events:none}
+.gbody{position:absolute;left:20px;right:20px;bottom:0;height:240px;border-radius:14px;background:linear-gradient(160deg,#2d64e6,#1236a0);box-shadow:0 30px 60px rgba(5,20,70,.55),inset 0 0 0 4px rgba(255,214,110,.5)}
+.glid{position:absolute;left:0;right:0;top:40px;height:80px;border-radius:14px;background:linear-gradient(160deg,#3a74f2,#1a46c0);box-shadow:0 12px 24px rgba(5,20,70,.45),inset 0 0 0 4px rgba(255,214,110,.6)}
+.rib-v{position:absolute;top:0;bottom:0;left:50%;width:56px;margin-left:-28px;background:linear-gradient(90deg,#d79a20,#ffe08a,#d79a20)}
+.bow{position:absolute;left:50%;top:-58px;width:150px;height:70px;margin-left:-75px;background:radial-gradient(ellipse at 25% 60%,#ffe08a 0 30%,transparent 31%),radial-gradient(ellipse at 75% 60%,#ffe08a 0 30%,transparent 31%),radial-gradient(circle at 50% 80%,#f2b33d 0 16%,transparent 17%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.slide.on .gbox{animation:boxin .8s cubic-bezier(.3,1.4,.5,1) .6s both,boxout .6s ease-in 3.4s forwards}
+@keyframes boxin{from{opacity:0;transform:translateY(200px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes boxout{to{opacity:0;transform:translateY(120px) scale(.8)}}
+.slide.on .gbody{animation:shake .5s ease-in-out 1.4s 2}
+@keyframes shake{0%,100%{transform:none}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.slide.on .glid{animation:shake .5s ease-in-out 1.4s 2,lidoff .7s cubic-bezier(.3,0,.6,1) 2.4s forwards}
+@keyframes lidoff{0%{transform:none}30%{transform:translateY(-40px) rotate(-6deg)}100%{opacity:0;transform:translate(-260px,-420px) rotate(-38deg)}}
+/* judaica: shabbat table */
+.cloth{position:absolute;left:60px;right:60px;top:560px;height:380px;z-index:0;border-radius:18px;background:radial-gradient(1200px 300px at 50% 0%,rgba(255,255,255,.10),transparent 70%),linear-gradient(180deg,#6b1a36 0%,#4a0f24 100%);box-shadow:0 -6px 0 #ffd75e inset,0 20px 50px rgba(5,20,70,.45);clip-path:inset(0 0 0 100%)}
+.cloth:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#d9a93a 0 18px,#f6d98a 18px 36px);border-radius:18px 18px 0 0}
+.slide.on .cloth{animation:unroll .9s cubic-bezier(.6,0,.2,1) .6s both}
+@keyframes unroll{to{clip-path:inset(0 0 0 0)}}
+.table{position:relative;z-index:1}
+.slide.on .table .card{animation:place .9s cubic-bezier(.3,1.2,.5,1) both;animation-delay:calc(var(--i)*.28s + 1.2s)}
+@keyframes place{0%{opacity:0;transform:translateY(-300px) scale(1.08);filter:drop-shadow(0 80px 40px rgba(0,0,0,.2))}100%{opacity:1;transform:none}}
+.glow{position:absolute;left:1213px;top:330px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(255,200,110,.55),rgba(255,170,60,.18) 45%,transparent 70%);mix-blend-mode:screen;opacity:0}
+.slide.on .glow{animation:candle 2.6s ease-in-out 2.4s infinite}
+@keyframes candle{0%,100%{opacity:.55;transform:scale(1)}30%{opacity:.8;transform:scale(1.05)}55%{opacity:.6;transform:scale(.98)}80%{opacity:.85;transform:scale(1.03)}}
+/* gold stamp on prices */
+.price{position:relative;align-self:flex-start}
+.price .seal{position:absolute;left:-9%;right:-9%;top:-6%;bottom:-10%;border-radius:50%;border:5px solid rgba(255,215,94,.95);box-shadow:0 0 24px rgba(255,214,110,.6),inset 0 0 0 3px rgba(255,215,94,.25);opacity:0;pointer-events:none;transform:rotate(-6deg)}
+.price.stamp .seal{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both}
+.price .seal:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #ffd75e;opacity:0}
+.price.stamp .seal:after{animation:sealripple 1s ease-out .2s both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-6deg) scale(2.3)}60%{opacity:1;transform:rotate(-6deg) scale(.94)}100%{opacity:.9;transform:rotate(-6deg) scale(1)}}
+@keyframes sealripple{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
 </style>
 
 <div id="stage">
 <div id="sky"></div>
 
-<section class="slide intro on" data-dur="8">
+<section class="slide intro on" data-dur="9">
 <div class="rays"></div>
 <div class="spark0"></div>
-<div class="plaque"><img src="img/logo_hd.png" alt="הידברות שופס"><i class="gl"></i></div>
+<div class="plaque"><div class="lg" role="img" aria-label="הידברות שופס"><img class="ltext" src="img/lp/text.png" alt=""><img class="bag" src="img/lp/b1.png" alt="" style="left:854.5px;top:0.0px;width:69.0px;--fx:-760px;--fy:-520px;--fr:-220deg;--n:0"><img class="bag" src="img/lp/b2.png" alt="" style="left:944.7px;top:0.0px;width:69.0px;--fx:760px;--fy:-520px;--fr:200deg;--n:1"><img class="bag" src="img/lp/b3.png" alt="" style="left:826.8px;top:78.3px;width:74.9px;--fx:-1200px;--fy:40px;--fr:-140deg;--n:2"><img class="bag" src="img/lp/b4.png" alt="" style="left:966.9px;top:79.0px;width:73.1px;--fx:1000px;--fy:80px;--fr:150deg;--n:3"><img class="bag" src="img/lp/b6.png" alt="" style="left:854.5px;top:135.2px;width:69.0px;--fx:-760px;--fy:620px;--fr:170deg;--n:4"><img class="bag" src="img/lp/b7.png" alt="" style="left:944.7px;top:135.2px;width:69.0px;--fx:760px;--fy:620px;--fr:-170deg;--n:5"><img class="cursor" src="img/lp/cur.png" alt="" style="left:918.0px;top:88.4px;width:31.5px"></div><i class="gl"></i></div>
 <div class="welcome-t shine pop" style="--i:0">ברוכים הבאים!</div>
 <div class="gline"></div>
 <div class="chips">
@@ -397,13 +453,13 @@ body.intro-on #ticker{opacity:0}
 </div>
 </section>
 
-<section class="slide" data-dur="8">
+<section class="slide" data-dur="9">
 <div class="titlebar"><div class="title shine pop" style="--i:0">ספרי הרב זמיר כהן</div></div>
-<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-<div class="card hl cut" style="--i:1"><span class="tag">רב מכר</span><div class="pic"><img src="cut/zc_maagal.png" alt=""></div><div><div class="name">האדם במעגל השנה</div><div class="note">2 כרכים</div></div><div class="price">89<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:2"><div class="pic"><img src="cut/zc_chinuch.png" alt=""></div><div><div class="name">המדריך המלא לחינוך ילדים</div></div><div class="price">45<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:3"><div class="pic"><img src="cut/zc_nisuin.png" alt=""></div><div><div class="name">המדריך המלא לנישואין מאושרים</div></div><div class="price">79<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:4"><div class="pic"><img src="cut/zc_daniel.png" alt=""></div><div><div class="name">ספר דניאל</div><div class="note">עם פירוש "נזר חזיונות"</div></div><div class="price">42<i>ש״ח</i></div></div>
+<div class="grid pile" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="card hl cut" style="--i:1"><span class="tag">רב מכר</span><div class="pic"><img src="cut/zc_maagal.png" alt=""></div><div><div class="name">האדם במעגל השנה</div><div class="note">2 כרכים</div></div><div class="price" data-delay="3450">89<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:2"><div class="pic"><img src="cut/zc_chinuch.png" alt=""></div><div><div class="name">המדריך המלא לחינוך ילדים</div></div><div class="price" data-delay="3600">45<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:3"><div class="pic"><img src="cut/zc_nisuin.png" alt=""></div><div><div class="name">המדריך המלא לנישואין מאושרים</div></div><div class="price" data-delay="3750">79<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:4"><div class="pic"><img src="cut/zc_daniel.png" alt=""></div><div><div class="name">ספר דניאל</div><div class="note">עם פירוש "נזר חזיונות"</div></div><div class="price" data-delay="3900">42<i>ש״ח</i></div></div>
 </div>
 </section>
 
@@ -430,23 +486,26 @@ body.intro-on #ticker{opacity:0}
 </div>
 </section>
 
-<section class="slide" data-dur="8">
+<section class="slide" data-dur="9">
 <div class="titlebar"><div class="title shine pop" style="--i:0">יודאיקה ומתנות</div></div>
-<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-<div class="card hl photo" style="--i:1"><div class="pic"><img src="img/gavia.jpg" alt=""></div><div><div class="name">גביע קידוש מקריסטל</div><div class="note">בגוון זהב</div></div><div class="price">129<i>ש״ח</i></div></div>
-<div class="card photo" style="--i:2"><div class="pic"><img src="img/magash_nerot.jpg" alt=""></div><div><div class="name">מגש להדלקת נרות שבת</div><div class="note">עם 8 פמוטים</div></div><div class="price">199<i>ש״ח</i></div></div>
-<div class="card photo" style="--i:3"><div class="pic"><img src="img/tik_talit.jpg" alt=""></div><div><div class="name">תיק טלית</div><div class="note">"מזמור לתודה"</div></div><div class="price">219<i>ש״ח</i></div></div>
-<div class="card photo" style="--i:4"><div class="pic"><img src="img/magash_chala.jpg" alt=""></div><div><div class="name">מגש לחלה מהודר</div><div class="note">זכוכית בלתי שבירה</div></div><div class="price">35<i>ש״ח</i></div></div>
+<div class="cloth"></div><i class="glow"></i>
+<div class="grid table" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="card hl photo" style="--i:1"><div class="pic"><img src="img/gavia.jpg" alt=""></div><div><div class="name">גביע קידוש מקריסטל</div><div class="note">בגוון זהב</div></div><div class="price" data-delay="2180">129<i>ש״ח</i></div></div>
+<div class="card photo" style="--i:2"><div class="pic"><img src="img/magash_nerot.jpg" alt=""></div><div><div class="name">מגש להדלקת נרות שבת</div><div class="note">עם 8 פמוטים</div></div><div class="price" data-delay="2460">199<i>ש״ח</i></div></div>
+<div class="card photo" style="--i:3"><div class="pic"><img src="img/tik_talit.jpg" alt=""></div><div><div class="name">תיק טלית</div><div class="note">"מזמור לתודה"</div></div><div class="price" data-delay="2740">219<i>ש״ח</i></div></div>
+<div class="card photo" style="--i:4"><div class="pic"><img src="img/netla.jpg" alt="נטלה מקושטת זהב"></div><div><div class="name">נטלה מקושטת זהב</div><div class="note">פוליקרבונט</div></div><div class="price" data-delay="3020">69<i>ש״ח</i></div></div>
 </div>
 </section>
 
-<section class="slide" data-dur="7">
-<div class="titlebar"><div class="title shine pop" style="--i:0">משחקים לילדים</div></div>
-<div class="grid kids3" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-<div class="card hl cut" style="--i:1"><div class="pic"><img src="cut/lego.png" alt=""></div><div><div class="name">לגו אבא ואמא של שבת</div></div><div class="price">99<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:2"><div class="pic"><img src="cut/puzzle.png" alt=""></div><div><div class="name">פאזל בית המקדש</div><div class="note">300 חלקים</div></div><div class="price">29<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:3"><div class="pic"><img src="cut/chochmabook.png" alt=""></div><div><div class="name">חוכמבוק</div></div><div class="price">219<i>ש״ח</i></div></div>
+<section class="slide" data-dur="9">
+<div class="titlebar"><div class="title shine pop" style="--i:0">משחקים ומתנות לילדים</div></div>
+<div class="grid gifts" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="card hl cut" style="--i:1"><span class="tag">ימבמבם לילדים</span><div class="pic"><img src="cut/candy.png" alt="מכונת סוכר מתוק"></div><div><div class="name">מכונת שערות סבתא</div><div class="note">מכונת סוכר מתוק לבית</div></div><div class="price" data-delay="3180">169<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:2"><div class="pic"><img src="cut/x10.png" alt="קונסולת משחק X10 PRO"></div><div><div class="name">קונסולת משחק</div><div class="note">X10 PRO</div></div><div class="price" data-delay="3360">319<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:3"><div class="pic"><img src="cut/ultra.png" alt="נגן ULTRA X Premium"></div><div><div class="name">נגן MP3 כשר</div><div class="note">ULTRA X Premium</div></div><div class="price" data-delay="3540">699<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:4"><div class="pic"><img src="cut/puzzle.png" alt="פאזל בית המקדש"></div><div><div class="name">פאזל בית המקדש</div><div class="note">300 חלקים</div></div><div class="price" data-delay="3720">29<i>ש״ח</i></div></div>
 </div>
+<div class="gbox"><div class="gbody"><i class="rib-v"></i></div><div class="glid"><i class="rib-v"></i><i class="bow"></i></div></div>
 </section>
 
 <section class="slide wa" data-dur="10">
@@ -486,7 +545,7 @@ const bw=document.querySelector('.bubbles');for(let i=0;i<9;i++){const b=documen
 slides.forEach(s=>{s.querySelectorAll('.grid .card').forEach((c,k)=>c.style.setProperty('--i',k+1));s.querySelectorAll('.price').forEach(p=>{const t=p.firstChild;p.dataset.v=parseInt(t.textContent,10);p._t=t})});
 slides.forEach(()=>dots.appendChild(document.createElement('b')));
 let idx=0,timer=null,spotT=null,offT=null,counters=[];
-function countUp(p,delay){const v=+p.dataset.v,t=p._t;t.textContent='0';p.classList.remove('popin','glint');p.style.opacity='0';counters.push(setTimeout(()=>{p.style.opacity='';p.classList.add('popin');const t0=performance.now(),D=900;(function step(n){const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);t.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(step);else{p.classList.remove('popin','glint');void p.offsetWidth;p.classList.add('glint')}})(t0)},delay))}
+function countUp(p,delay){const v=+p.dataset.v,t=p._t;t.textContent='0';p.classList.remove('popin','glint','stamp');p.style.opacity='0';counters.push(setTimeout(()=>{p.style.opacity='';p.classList.add('popin');const t0=performance.now(),D=900;(function step(n){const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);t.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(step);else{p.classList.remove('popin','glint');if(!p.querySelector('.seal')){const z=document.createElement('span');z.className='seal';p.appendChild(z)}void p.offsetWidth;p.classList.add('glint','stamp')}})(t0)},delay))}
 function show(n,first){const prev=slides[idx];idx=(n+slides.length)%slides.length;const s=slides[idx];
  counters.forEach(clearTimeout);counters=[];clearInterval(spotT);clearTimeout(offT);
  slides.forEach(x=>{x.classList.remove('on','off');x.style.animationName='';x.querySelectorAll('.spot').forEach(c=>c.classList.remove('spot'))});
@@ -497,10 +556,34 @@ function show(n,first){const prev=slides[idx];idx=(n+slides.length)%slides.lengt
  document.body.classList.toggle('intro-on',s.classList.contains('intro'));
  const cards=[...s.querySelectorAll('.grid .card')];
  s.querySelectorAll('.price').forEach(p=>{const c=p.closest('.card');const k=c?cards.indexOf(c)+1:3;countUp(p,p.dataset.delay?+p.dataset.delay:(k*0.18+1.2)*1000)});
- if(cards.length>1){let j=0;setTimeout(()=>{if(slides[idx]!==s)return;const step=()=>{cards.forEach(c=>c.classList.remove('spot'));cards[j%cards.length].classList.add('spot');j++};step();spotT=setInterval(step,1300)},2100)}
+ if(cards.length>1){let j=0;const st0=s.querySelector('.pile,.gifts,.table')?4400:2100;setTimeout(()=>{if(slides[idx]!==s)return;const step=()=>{cards.forEach(c=>c.classList.remove('spot'));cards[j%cards.length].classList.add('spot');j++};step();spotT=setInterval(step,1300)},st0)}
+ choreo(s);
  const dur=(parseFloat(s.dataset.dur)||10)*1000;
  bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition=`width ${dur}ms linear`;bar.style.width='100%';
  clearTimeout(timer);timer=setTimeout(()=>show(idx+1),dur)}
+
+function stageXY(el){const st=document.getElementById('stage').getBoundingClientRect(),k=st.width/1920,r=el.getBoundingClientRect();return{x:(r.left-st.left)/k,y:(r.top-st.top)/k,w:r.width/k,h:r.height/k}}
+let choreoT=[];
+function choreo(s){choreoT.forEach(clearTimeout);choreoT=[];document.querySelectorAll('.pclone').forEach(e=>e.remove());
+ document.querySelectorAll('.pile').forEach(g=>g.classList.remove('done'));
+ document.querySelectorAll('.gifts .card').forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
+ const stage=document.getElementById('stage');
+ const pile=s.querySelector('.pile');
+ if(pile){choreoT.push(setTimeout(()=>{if(!s.classList.contains('on'))return;
+  const imgs=[...pile.querySelectorAll('.pic img')],gr=stageXY(pile);
+  imgs.forEach((im,i)=>{const t=stageXY(im);const c=im.cloneNode();c.className='pclone';c.style.width=t.w+'px';c.style.height=t.h+'px';stage.appendChild(c);
+   const sx=gr.x+gr.w/2-t.w/2,sy=gr.y+gr.h*0.42-t.h/2-i*34,rot=[-8,6,-4,9][i%4];
+   c.animate([{transform:`translate(${sx}px,${sy-900}px) rotate(${rot*3}deg)`,opacity:0},{transform:`translate(${sx}px,${sy+14}px) rotate(${rot}deg)`,opacity:1,offset:.75},{transform:`translate(${sx}px,${sy}px) rotate(${rot}deg)`,opacity:1}],{duration:650,delay:i*320,easing:'cubic-bezier(.3,1,.5,1)',fill:'both'})
+    .finished.then(()=>c.animate([{transform:`translate(${sx}px,${sy}px) rotate(${rot}deg)`},{transform:`translate(${t.x}px,${t.y}px) rotate(0deg)`}],{duration:850,delay:1050-i*230,easing:'cubic-bezier(.6,0,.2,1.15)',fill:'both'}).finished).catch(()=>{});});
+  choreoT.push(setTimeout(()=>{pile.classList.add('done');document.querySelectorAll('.pclone').forEach(e=>e.remove())},2850));
+ },600))}
+ const gifts=s.querySelector('.gifts');
+ if(gifts){choreoT.push(setTimeout(()=>{if(!s.classList.contains('on'))return;
+  const box=stageXY(s.querySelector('.gbox'));const bx=box.x+box.w/2,by=box.y+box.h*0.55;
+  [...gifts.querySelectorAll('.card')].forEach((c,i)=>{const r=stageXY(c);const dx=bx-(r.x+r.w/2),dy=by-(r.y+r.h/2);
+   c.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.15) rotate(${(i%2?1:-1)*25}deg)`},{opacity:1,transform:`translate(${dx*0.3}px,${dy*0.3-160}px) scale(.8) rotate(${(i%2?-1:1)*8}deg)`,offset:.5},{opacity:1,transform:'none'}],{duration:1000,delay:i*180,easing:'cubic-bezier(.3,.9,.4,1.1)',fill:'both'})});
+ },2500))}
+}
 show(0,true);
 let wl=null;
 async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
