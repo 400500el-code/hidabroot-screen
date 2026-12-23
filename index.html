@@ -414,6 +414,15 @@ body.intro-on #ticker{opacity:0}
 .tp1{font-family:var(--display);font-size:92px;line-height:1;color:#fff}
 .tp2{font-family:var(--display);font-size:92px;line-height:1;color:#ffd75e;text-shadow:0 0 24px rgba(255,214,110,.5)}
 .tp3{margin-top:14px;font-size:28px;font-weight:800;color:#2a1300;background:linear-gradient(90deg,var(--flame),#ffd75e);border-radius:30px;padding:4px 20px}
+
+/* gift box v2: items rise out of the box */
+.gback{position:absolute;left:50%;bottom:190px;width:440px;height:330px;margin-left:-220px;z-index:0;opacity:0;pointer-events:none}
+.gwall{position:absolute;left:34px;right:34px;bottom:10px;height:250px;border-radius:12px;background:linear-gradient(180deg,#0b2470,#061647)}
+.burst{position:absolute;left:50%;bottom:200px;width:900px;height:900px;margin-left:-450px;border-radius:50%;opacity:0;background:conic-gradient(from 200deg at 50% 100%,transparent 0deg,rgba(255,226,140,.55) 20deg,transparent 40deg,rgba(255,226,140,.45) 60deg,transparent 80deg,rgba(255,226,140,.55) 100deg,transparent 120deg,rgba(255,226,140,.45) 140deg,transparent 160deg);-webkit-mask:radial-gradient(circle at 50% 100%,#000 0,transparent 70%);mask:radial-gradient(circle at 50% 100%,#000 0,transparent 70%);transform-origin:50% 100%}
+.slide.on .gback{animation:boxin .8s cubic-bezier(.3,1.4,.5,1) .6s both,boxout .6s ease-in 5.7s forwards}
+.slide.on .burst{animation:burst 3.4s ease-out 2.45s both}
+@keyframes burst{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(1)}80%{opacity:.8}100%{opacity:0;transform:scale(1.1) rotate(8deg)}}
+.slide.on .gbox{animation:boxin .8s cubic-bezier(.3,1.4,.5,1) .6s both,boxout .6s ease-in 5.7s forwards}
 </style>
 
 <div id="stage">
@@ -503,14 +512,15 @@ body.intro-on #ticker{opacity:0}
 </div>
 </section>
 
-<section class="slide" data-dur="9">
+<section class="slide" data-dur="11">
 <div class="titlebar"><div class="title shine pop" style="--i:0">משחקים ומתנות לילדים</div></div>
 <div class="grid gifts" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-<div class="card hl cut" style="--i:1"><span class="tag">ימבמבם לילדים</span><div class="pic"><img src="cut/candy.png" alt="מכונת סוכר מתוק"></div><div><div class="name">מכונת שערות סבתא</div><div class="note">מכונת סוכר מתוק לבית</div></div><div class="price" data-delay="3180">169<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:2"><div class="pic"><img src="cut/x10.png" alt="קונסולת משחק X10 PRO"></div><div><div class="name">קונסולת משחק</div><div class="note">X10 PRO</div></div><div class="price" data-delay="3360">319<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:3"><div class="pic"><img src="cut/ultra.png" alt="נגן ULTRA X Premium"></div><div><div class="name">נגן MP3 כשר</div><div class="note">ULTRA X Premium</div></div><div class="price" data-delay="3540">699<i>ש״ח</i></div></div>
-<div class="card cut" style="--i:4"><div class="pic"><img src="cut/puzzle.png" alt="פאזל בית המקדש"></div><div><div class="name">פאזל בית המקדש</div><div class="note">300 חלקים</div></div><div class="price" data-delay="3720">29<i>ש״ח</i></div></div>
+<div class="card hl cut" style="--i:1"><span class="tag">ימבמבם לילדים</span><div class="pic"><img src="cut/candy.png" alt="מכונת סוכר מתוק"></div><div><div class="name">מכונת שערות סבתא</div><div class="note">מכונת סוכר מתוק לבית</div></div><div class="price" data-delay="4150">169<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:2"><div class="pic"><img src="cut/x10.png" alt="קונסולת משחק X10 PRO"></div><div><div class="name">קונסולת משחק</div><div class="note">X10 PRO</div></div><div class="price" data-delay="4710">319<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:3"><div class="pic"><img src="cut/ultra.png" alt="נגן ULTRA X Premium"></div><div><div class="name">נגן MP3 כשר</div><div class="note">ULTRA X Premium</div></div><div class="price" data-delay="5270">699<i>ש״ח</i></div></div>
+<div class="card cut" style="--i:4"><div class="pic"><img src="cut/puzzle.png" alt="פאזל בית המקדש"></div><div><div class="name">פאזל בית המקדש</div><div class="note">300 חלקים</div></div><div class="price" data-delay="5830">29<i>ש״ח</i></div></div>
 </div>
+<div class="gback"><i class="burst"></i><div class="gwall"></div></div>
 <div class="gbox"><div class="gbody"><i class="rib-v"></i></div><div class="glid"><i class="rib-v"></i><i class="bow"></i></div></div>
 </section>
 
@@ -562,7 +572,7 @@ function show(n,first){const prev=slides[idx];idx=(n+slides.length)%slides.lengt
  document.body.classList.toggle('intro-on',s.classList.contains('intro'));
  const cards=[...s.querySelectorAll('.grid .card')];
  s.querySelectorAll('.price').forEach(p=>{const c=p.closest('.card');const k=c?cards.indexOf(c)+1:3;countUp(p,p.dataset.delay?+p.dataset.delay:(k*0.18+1.2)*1000)});
- if(cards.length>1){let j=0;const st0=s.querySelector('.pile,.gifts,.table')?4400:2100;setTimeout(()=>{if(slides[idx]!==s)return;const step=()=>{cards.forEach(c=>c.classList.remove('spot'));cards[j%cards.length].classList.add('spot');j++};step();spotT=setInterval(step,1300)},st0)}
+ if(cards.length>1){let j=0;const st0=s.querySelector('.gifts')?6400:s.querySelector('.pile,.table')?4400:2100;setTimeout(()=>{if(slides[idx]!==s)return;const step=()=>{cards.forEach(c=>c.classList.remove('spot'));cards[j%cards.length].classList.add('spot');j++};step();spotT=setInterval(step,1300)},st0)}
  choreo(s);
  const dur=(parseFloat(s.dataset.dur)||10)*1000;
  bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition=`width ${dur}ms linear`;bar.style.width='100%';
@@ -585,9 +595,11 @@ function choreo(s){choreoT.forEach(clearTimeout);choreoT=[];document.querySelect
  },600))}
  const gifts=s.querySelector('.gifts');
  if(gifts){choreoT.push(setTimeout(()=>{if(!s.classList.contains('on'))return;
-  const box=stageXY(s.querySelector('.gbox'));const bx=box.x+box.w/2,by=box.y+box.h*0.55;
-  [...gifts.querySelectorAll('.card')].forEach((c,i)=>{const r=stageXY(c);const dx=bx-(r.x+r.w/2),dy=by-(r.y+r.h/2);
-   c.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.15) rotate(${(i%2?1:-1)*25}deg)`},{opacity:1,transform:`translate(${dx*0.3}px,${dy*0.3-160}px) scale(.8) rotate(${(i%2?-1:1)*8}deg)`,offset:.5},{opacity:1,transform:'none'}],{duration:1000,delay:i*180,easing:'cubic-bezier(.3,.9,.4,1.1)',fill:'both'})});
+  const box=stageXY(s.querySelector('.gbox'));const bx=box.x+box.w/2;
+  [...gifts.querySelectorAll('.card')].forEach((c,i)=>{const r=stageXY(c);const cx=r.x+r.w/2,cy=r.y+r.h/2;
+   const inY=box.y+90+r.h*0.3/2+8, upY=box.y+60-r.h*0.52/2, rot=(i%2?1:-1)*7;
+   const T=(x,y,sc,ro)=>`translate(${x-cx}px,${y-cy}px) scale(${sc}) rotate(${ro}deg)`;
+   c.animate([{opacity:0,transform:T(bx,inY,.3,0)},{opacity:1,transform:T(bx,inY,.3,0),offset:.02},{opacity:1,transform:T(bx,upY,.52,rot),offset:.4},{opacity:1,transform:T(bx,upY-16,.52,-rot*.5),offset:.56},{opacity:1,transform:'none'}],{duration:1650,delay:i*560,easing:'cubic-bezier(.45,.05,.3,1)',fill:'both'})});
  },2500))}
 }
 show(0,true);
