@@ -423,6 +423,23 @@ body.intro-on #ticker{opacity:0}
 .slide.on .burst{animation:burst 3.4s ease-out 2.45s both}
 @keyframes burst{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(1)}80%{opacity:.8}100%{opacity:0;transform:scale(1.1) rotate(8deg)}}
 .slide.on .gbox{animation:boxin .8s cubic-bezier(.3,1.4,.5,1) .6s both,boxout .6s ease-in 5.7s forwards}
+
+/* ===== TV mode (?tv): same show, lighter effects ===== */
+@keyframes tvfade{from{opacity:0}to{opacity:1}}
+.tv #sky,.tv #seam,.tv #lineH,.tv #ring,.tv #diag,.tv .rays,.tv .spark0,.tv .burst,.tv .bubbles,.tv .glow,.tv .vig,.tv .plaque .gl,.tv .books .sweep,.tv .hrow:after,.tv .ripple{display:none!important}
+.tv .slide.off{animation:none!important;filter:none;transform:none}
+.tv *{backdrop-filter:none!important}
+.tv .card .pic img,.tv .card.cut .pic img,.tv .bk,.tv .pclone,.tv .fan .pic.ct img,.tv .badge,.tv .shine,.tv .price,.tv .price.glint{filter:none!important}
+.tv .slide.on .card .pic img,.tv .slide.on .deal img,.tv .slide.on .badge img,.tv .slide.on .badge:after,.tv .slide.on .plaque .lg,.tv .slide.on .qrbox .pp svg{animation:none!important}
+.tv .slide.on .shine{animation:drop .9s cubic-bezier(.3,1.25,.5,1) both!important;animation-delay:calc(var(--i,0)*.16s + .6s)!important;background-position:0 0}
+.tv .intro .shine{animation-delay:3.4s!important}
+.tv .card,.tv .hrow,.tv .shelfcard,.tv .win,.tv .plaque,.tv .qrbox,.tv #brand,.tv #ticker,.tv #openst{box-shadow:none!important}
+.tv .card.spot{box-shadow:0 0 0 4px #ffd75e!important}
+.tv .price{text-shadow:none}
+.tv .title,.tv .name{text-shadow:none}
+.tv #ticker{-webkit-mask:none;mask:none}
+.tv .slide.on .qrbox{animation:pop .8s cubic-bezier(.3,1.6,.5,1) .9s both!important}
+.tv .slide.on .wa-scan{animation:pop .7s cubic-bezier(.3,1.6,.5,1) 1.3s both!important}
 </style>
 
 <div id="stage">
@@ -550,11 +567,12 @@ body.intro-on #ticker{opacity:0}
 
 <script>
 {
+const TV=/[?&]tv\b/.test(location.search);if(TV)document.documentElement.classList.add('tv');
 const stage=document.getElementById('stage');
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
 addEventListener('resize',fit);fit();
 const sky=document.getElementById('sky');
-for(let i=0;i<40;i++){const d=document.createElement('div');d.className='spark';const z=4+Math.random()*8;d.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${30+Math.random()*75}%;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-delay:${(-Math.random()*9).toFixed(2)}s;animation-duration:${(7+Math.random()*6).toFixed(2)}s`;sky.appendChild(d)}
+for(let i=0;i<(TV?0:40);i++){const d=document.createElement('div');d.className='spark';const z=4+Math.random()*8;d.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${30+Math.random()*75}%;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-delay:${(-Math.random()*9).toFixed(2)}s;animation-duration:${(7+Math.random()*6).toFixed(2)}s`;sky.appendChild(d)}
 const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots'),bar=document.querySelector('#bar i'),seam=document.getElementById('seam');
 const fx={open:seam,curtain:document.getElementById('lineH'),iris:document.getElementById('ring'),diagwipe:document.getElementById('diag')},trs=['open','curtain','iris','diagwipe'];let trn=0;
 const bw=document.querySelector('.bubbles');for(let i=0;i<9;i++){const b=document.createElement('div');b.className='bub';b.innerHTML='<i></i><i></i><i></i>';const z=.6+Math.random()*.7;b.style.cssText=`left:${(4+i*11+Math.random()*4).toFixed(1)}%;scale:${z.toFixed(2)};animation-delay:${(i*0.8+Math.random()*.6).toFixed(2)}s;animation-duration:${(6+Math.random()*3).toFixed(2)}s`;bw.appendChild(b)}
@@ -565,8 +583,8 @@ function countUp(p,delay){const v=+p.dataset.v,t=p._t;t.textContent='0';p.classL
 function show(n,first){const prev=slides[idx];idx=(n+slides.length)%slides.length;const s=slides[idx];
  counters.forEach(clearTimeout);counters=[];clearInterval(spotT);clearTimeout(offT);
  slides.forEach(x=>{x.classList.remove('on','off');x.style.animationName='';x.querySelectorAll('.spot').forEach(c=>c.classList.remove('spot'))});
- const tr=trs[trn++%trs.length];
- if(!first&&prev!==s){prev.classList.add('off');offT=setTimeout(()=>prev.classList.remove('off'),1250);const o=fx[tr];o.classList.remove('go');void o.offsetWidth;o.classList.add('go')}
+ const tr=TV?'tvfade':trs[trn++%trs.length];
+ if(!first&&prev!==s){prev.classList.add('off');offT=setTimeout(()=>prev.classList.remove('off'),1250);const o=fx[tr];if(o){o.classList.remove('go');void o.offsetWidth;o.classList.add('go')}}
  void s.offsetWidth;s.style.animationName=first?'none':tr;s.classList.add('on');
  [...dots.children].forEach((b,k)=>b.classList.toggle('on',k===idx));
  document.body.classList.toggle('intro-on',s.classList.contains('intro'));
@@ -644,7 +662,7 @@ const SPEED=130;let half=0,t0=performance.now(),seps=[],last=new WeakMap();
 function measure(){half=tr.scrollWidth/2;seps=[...tr.querySelectorAll('.sep')]}
 function frame(now){if(!half)measure();const x=((now-t0)/1000*SPEED)%half;tr.style.transform=`translateX(${-x}px)`;
  const edge=brand.getBoundingClientRect().right-20;
- for(const s of seps){const r=s.getBoundingClientRect().left;const was=last.get(s);last.set(s,r);if(was!==undefined&&was>edge&&r<=edge&&!document.body.classList.contains('intro-on')){brand.classList.remove('gulp');void brand.offsetWidth;brand.classList.add('gulp')}}
+ if(!document.documentElement.classList.contains('tv'))for(const s of seps){const r=s.getBoundingClientRect().left;const was=last.get(s);last.set(s,r);if(was!==undefined&&was>edge&&r<=edge&&!document.body.classList.contains('intro-on')){brand.classList.remove('gulp');void brand.offsetWidth;brand.classList.add('gulp')}}
  requestAnimationFrame(frame)}
 document.fonts&&document.fonts.ready.then(measure);addEventListener('resize',measure);
 requestAnimationFrame(frame);
