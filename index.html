@@ -451,7 +451,7 @@ body.intro-on #ticker{opacity:0}
 .jobs .jhead{position:relative;flex:1;text-align:right;z-index:2}
 .jt1{position:absolute;top:-118px;right:0;display:inline-flex;align-items:center;gap:22px;font-size:72px;font-weight:800;color:#fff;white-space:nowrap}
 .mega{width:96px;height:96px;transform-origin:30% 60%}
-.jt2{font-family:var(--display);font-size:142px;line-height:1;margin-top:6px;white-space:nowrap}
+.jt2{font-family:var(--display);font-size:131px;line-height:1;margin-top:6px;white-space:nowrap}
 .jsub{display:inline-block;margin-top:34px;font-size:54px;font-weight:800;line-height:1.22;color:#2a1300;background:linear-gradient(90deg,var(--flame),#ffd75e);border-radius:20px;padding:14px 40px;transform-origin:100% 50%}
 .jphoto{position:relative;flex:none;width:560px;height:430px;border-radius:34px;overflow:hidden;border:5px solid #ffd75e;background:#0b2470;box-shadow:0 26px 60px rgba(5,20,70,.55),0 0 50px rgba(255,214,110,.35);transform:rotate(-2deg)}
 .jshot{position:absolute;inset:0;opacity:0}
@@ -470,7 +470,24 @@ body.intro-on #ticker{opacity:0}
 .jcta{display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;font-weight:800;line-height:1.15;color:#06210f;background:#ffd75e;border-radius:40px;padding:14px 46px}
 /* timeline */
 .jobs .jt2,.jobs .jt1,.jobs .jsub,.jobs .jphoto,.jobs .duty,.jobs .jterm,.jobs .jcta,.jobs .jnew{opacity:0}
-.slide.on.jobs .jt2{animation:jzoom .9s cubic-bezier(.3,1.3,.5,1) .3s both,shine 1.8s ease-in-out .9s both}
+.jat{display:inline-grid;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.jat>span{grid-area:1/1;text-align:right}
+.jat .j2{visibility:hidden}
+.jh{display:inline-block;max-width:0;overflow:hidden;vertical-align:top;color:#ffe45c;-webkit-text-fill-color:#ffe45c}
+.slide.on.jobs .jat .j1{animation:jA 7s steps(1,end) 8s infinite}
+.slide.on.jobs .jat .j2{animation:jB 7s steps(1,end) 8s infinite}
+.slide.on.jobs .jh{animation:jH 7s ease-in-out 8s infinite}
+@keyframes jA{0%{visibility:hidden}50%{visibility:visible}100%{visibility:visible}}
+@keyframes jB{0%{visibility:visible}50%{visibility:hidden}100%{visibility:hidden}}
+@keyframes jH{0%{max-width:0;transform:translateY(-70px) scale(1.6);opacity:0}
+5%{max-width:120px;transform:translateY(8px) scale(1.15);opacity:1;text-shadow:0 0 30px #ffd75e,0 0 60px #ffb02e}
+9%{transform:none;text-shadow:0 0 18px rgba(255,215,94,.8)}
+46%{max-width:120px;transform:none;opacity:1;text-shadow:0 0 18px rgba(255,215,94,.8)}
+50%{max-width:0;transform:scale(.5);opacity:0}100%{max-width:0;opacity:0}}
+.slide.on.jobs .jt2{animation:jzoom .9s cubic-bezier(.3,1.3,.5,1) .3s both,jglow 1.6s ease-in-out 1s both}
+.jobs .jt2{color:var(--gold);filter:drop-shadow(0 0 30px rgba(255,207,90,.4))}
+@keyframes jglow{0%{text-shadow:none}40%{text-shadow:0 0 26px #fffbea,0 0 60px rgba(255,215,94,.9)}100%{text-shadow:none}}
+.tv .jobs .jt2{filter:none}
 @keyframes jzoom{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
 .slide.on.jobs .jt1{animation:drop .8s cubic-bezier(.3,1.25,.5,1) 1.4s both}
 .slide.on.jobs .mega{animation:megashake 1.4s ease-in-out 2s infinite}
@@ -616,7 +633,7 @@ body.intro-on #ticker{opacity:0}
 <div class="jtop">
 <div class="jhead">
 <div class="jt1"><svg class="mega" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h10l26-12v36L18 38H8z" fill="#ffd75e"/><path d="M18 38l4 14h8l-4-14" fill="#e9a92a"/><path d="M50 22c4 3 4 17 0 20M55 16c7 6 7 26 0 32" fill="none" stroke="#ffd75e" stroke-width="4" stroke-linecap="round"/></svg>הידברות שופס מחפשת</div>
-<div class="jt2 shine">את העובד הבא שלה!</div>
+<div class="jt2"><span class="jat"><span class="j1">אֶת</span><span class="j2">אַתָּ</span></span><span class="jh">ה</span> העובד הבא שלה!</div>
 <div class="jsub">דרוש עובד אחראי, רציני ומסור<br>להצטרפות לצוות שלנו</div>
 </div>
 <div class="jphoto"><div class="jshot js0"><img src="img/job_pack.jpg" alt="אריזת מתנה במחסן"></div><div class="jshot js1"><img src="img/jf_hands.jpg" alt="ידיים עוטפות ספר בנייר בועות"></div><div class="jshot js2"><img src="img/jf_tape.jpg" alt="נייר דבק ומתקן"></div><div class="jshot js3"><img src="img/jf_boxes.jpg" alt="קרטונים מוכנים למשלוח"></div><div class="jshot js4"><img src="img/jf_bubble.jpg" alt="גליל נייר בועות"></div><span class="jnew">מחפשים אותך!</span></div>
