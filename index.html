@@ -440,6 +440,71 @@ body.intro-on #ticker{opacity:0}
 .tv #ticker{-webkit-mask:none;mask:none}
 .tv .slide.on .qrbox{animation:pop .8s cubic-bezier(.3,1.6,.5,1) .9s both!important}
 .tv .slide.on .wa-scan{animation:pop .7s cubic-bezier(.3,1.6,.5,1) 1.3s both!important}
+
+/* ===== jobs slide (12s) ===== */
+.jobs{display:flex;flex-direction:column;gap:26px;padding-top:118px}
+.jobs .jbg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;z-index:0;opacity:.55}
+.slide.on.jobs .jbg{animation:kb 14s ease-out both}
+.jobs .jshade{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(20,64,176,.62) 0%,rgba(13,45,140,.66) 50%,rgba(10,36,110,.86) 100%)}
+.jtop,.jobs .duties,.jrow{position:relative;z-index:1}
+.jtop{display:flex;align-items:center;justify-content:space-between;gap:40px;height:420px}
+.jobs .jhead{position:relative;flex:1;text-align:right;z-index:2}
+.jt1{position:absolute;top:-118px;right:0;display:inline-flex;align-items:center;gap:22px;font-size:72px;font-weight:800;color:#fff;white-space:nowrap}
+.mega{width:96px;height:96px;transform-origin:30% 60%}
+.jt2{font-family:var(--display);font-size:142px;line-height:1;margin-top:6px;white-space:nowrap}
+.jsub{display:inline-block;margin-top:34px;font-size:54px;font-weight:800;line-height:1.22;color:#2a1300;background:linear-gradient(90deg,var(--flame),#ffd75e);border-radius:20px;padding:14px 40px;transform-origin:100% 50%}
+.jphoto{position:relative;flex:none;width:560px;height:430px;border-radius:34px;overflow:hidden;border:5px solid #ffd75e;background:#0b2470;box-shadow:0 26px 60px rgba(5,20,70,.55),0 0 50px rgba(255,214,110,.35);transform:rotate(-2deg)}
+.jshot{position:absolute;inset:0;opacity:0}
+.jshot img{width:100%;height:100%;object-fit:cover;display:block}
+.jnew{position:absolute;right:22px;bottom:22px;z-index:2;font-size:40px;font-weight:800;color:#2a1300;background:linear-gradient(90deg,var(--flame),#ffd75e);border-radius:40px;padding:8px 28px;transform:rotate(2deg);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.jobs .duties{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.duty{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:30px;border:3px solid rgba(255,214,110,.75);background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.07));box-shadow:0 18px 40px rgba(5,20,70,.4)}
+.duty .dic{flex:none;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0d2d8c;border:3px solid #ffd75e}
+.duty .dic svg{width:46px;height:46px}
+.duty b{display:block;font-size:38px;line-height:1.1;color:#fff;white-space:nowrap}
+.duty span{display:block;font-size:28px;margin-top:4px;opacity:.92}
+.jrow{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+.jterm{padding:16px 26px;border-radius:30px;border:3px solid #ffe08a;background:linear-gradient(155deg,rgba(255,214,110,.32),rgba(255,154,46,.10))}
+.jterm b{display:block;font-family:var(--display);font-weight:400;font-size:44px;color:#ffd75e}
+.jterm span{display:block;font-size:30px;font-weight:700;margin-top:6px;color:#fff}
+.jcta{display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;font-weight:800;line-height:1.15;color:#06210f;background:#ffd75e;border-radius:40px;padding:14px 46px}
+/* timeline */
+.jobs .jt2,.jobs .jt1,.jobs .jsub,.jobs .jphoto,.jobs .duty,.jobs .jterm,.jobs .jcta,.jobs .jnew{opacity:0}
+.slide.on.jobs .jt2{animation:jzoom .9s cubic-bezier(.3,1.3,.5,1) .3s both,shine 1.8s ease-in-out .9s both}
+@keyframes jzoom{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
+.slide.on.jobs .jt1{animation:drop .8s cubic-bezier(.3,1.25,.5,1) 1.4s both}
+.slide.on.jobs .mega{animation:megashake 1.4s ease-in-out 2s infinite}
+@keyframes megashake{0%,60%,100%{transform:none}70%{transform:rotate(-12deg) scale(1.08)}80%{transform:rotate(8deg)}90%{transform:rotate(-5deg)}}
+.slide.on.jobs .jsub{animation:jwipe .6s cubic-bezier(.6,0,.2,1) 2s both}
+@keyframes jwipe{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.slide.on.jobs .jphoto{animation:jpin .9s cubic-bezier(.3,1.3,.5,1) 3.2s both}
+@keyframes jpin{from{opacity:0;transform:rotate(-14deg) translateX(-260px) scale(.8)}to{opacity:1;transform:rotate(-2deg)}}
+.slide.on.jobs .jnew{animation:tagpop .8s cubic-bezier(.2,1.8,.4,1) 4.2s both}
+.slide.on.jobs .jshot{animation:jfilm 9s linear infinite;animation-delay:calc(var(--k)*1.8s + 3.4s)}
+.slide.on.jobs .js0{opacity:1;animation:jfirst 2.15s linear 3.4s both,jfilm 9s linear 12.4s infinite}
+@keyframes jfirst{0%,85%{opacity:1}100%{opacity:0}}
+.js0{--k:0}.js1{--k:1}.js2{--k:2}.js3{--k:3}.js4{--k:4}
+@keyframes jfilm{0%{opacity:0}3%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+.slide.on.jobs .js0 img{animation:cam0 1.8s ease-in-out 3.4s both}
+.slide.on.jobs .js1 img{animation:cam1 2.2s ease-in-out both;animation-delay:5.2s}
+.slide.on.jobs .js2 img{animation:cam2 2.2s ease-in-out both;animation-delay:7s}
+.slide.on.jobs .js3 img{animation:cam3 2.2s ease-in-out both;animation-delay:8.8s}
+.slide.on.jobs .js4 img{animation:cam4 2.2s ease-in-out both;animation-delay:10.6s}
+@keyframes cam0{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+@keyframes cam1{from{transform:scale(1.25) translate(4%,6%)}to{transform:scale(1.05) translate(0,0)}}
+@keyframes cam2{from{transform:scale(1.05) translateY(-8%)}to{transform:scale(1.2) translateY(6%)}}
+@keyframes cam3{from{transform:scale(1.3) translate(-5%,4%)}to{transform:scale(1.08)}}
+@keyframes cam4{from{transform:scale(1.1) translateX(5%)}to{transform:scale(1.25) translateX(-4%)}}
+.slide.on.jobs .duty{animation:jduty .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--o)*.4s + 3.6s)}
+@keyframes jduty{from{opacity:0;transform:translateY(60px) scale(.7)}to{opacity:1;transform:none}}
+.slide.on.jobs .duty .dic{animation:pop .6s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--o)*.4s + 3.9s)}
+.slide.on.jobs .jt-a{animation:fly .8s cubic-bezier(.3,1.3,.5,1) 5.5s both;--fx:300px;--fy:0px}
+.slide.on.jobs .jt-b{animation:fly .8s cubic-bezier(.3,1.3,.5,1) 5.7s both;--fx:-300px;--fy:0px}
+.slide.on.jobs .jcta{animation:pop .7s cubic-bezier(.3,1.6,.5,1) 6.1s both,pulse2 1.6s ease-in-out 6.9s infinite}
+@keyframes pulse2{0%,100%{scale:1;box-shadow:0 0 0 0 rgba(255,215,94,.6)}50%{scale:1.05;box-shadow:0 0 0 20px rgba(255,215,94,0)}}
+.slide.on.jobs .duty{transition:none}
+.tv .duty,.tv .jphoto,.tv .jnew{box-shadow:none!important}
+.tv .slide.on.jobs .jbg{animation:none}
 </style>
 
 <div id="stage">
@@ -541,6 +606,24 @@ body.intro-on #ticker{opacity:0}
 <div class="gbox"><div class="gbody"><i class="rib-v"></i></div><div class="glid"><i class="rib-v"></i><i class="bow"></i></div></div>
 </section>
 
+<section class="slide jobs" data-dur="12">
+<img class="jbg" src="img/job_bg.jpg" alt="">
+<i class="jshade"></i>
+<div class="jtop">
+<div class="jhead">
+<div class="jt1"><svg class="mega" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h10l26-12v36L18 38H8z" fill="#ffd75e"/><path d="M18 38l4 14h8l-4-14" fill="#e9a92a"/><path d="M50 22c4 3 4 17 0 20M55 16c7 6 7 26 0 32" fill="none" stroke="#ffd75e" stroke-width="4" stroke-linecap="round"/></svg>הידברות שופס מחפשת</div>
+<div class="jt2 shine">את העובד הבא שלה!</div>
+<div class="jsub">דרוש עובד אחראי, רציני ומסור<br>להצטרפות לצוות שלנו</div>
+</div>
+<div class="jphoto"><div class="jshot js0"><img src="img/job_pack.jpg" alt="אריזת מתנה במחסן"></div><div class="jshot js1"><img src="img/jf_hands.jpg" alt="ידיים עוטפות ספר בנייר בועות"></div><div class="jshot js2"><img src="img/jf_tape.jpg" alt="נייר דבק ומתקן"></div><div class="jshot js3"><img src="img/jf_boxes.jpg" alt="קרטונים מוכנים למשלוח"></div><div class="jshot js4"><img src="img/jf_bubble.jpg" alt="גליל נייר בועות"></div><span class="jnew">מחפשים אותך!</span></div>
+</div>
+<div class="duties"><div class="duty" style="--o:3"><i class="dic"><svg viewBox="0 0 48 48"><path d="M6 8h6l5 22h20l4-14H15" fill="none" stroke="#ffd75e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="38" r="3.5" fill="#ffd75e"/><circle cx="34" cy="38" r="3.5" fill="#ffd75e"/><rect x="20" y="13" width="14" height="11" rx="1.5" fill="#ffd75e"/></svg></i><div><b>ליקוט מוצרים</b><span>והכנת משלוחים</span></div></div><div class="duty" style="--o:1"><i class="dic"><svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24" rx="2" fill="none" stroke="#ffd75e" stroke-width="3.5"/><rect x="6" y="12" width="36" height="8" rx="2" fill="#ffd75e"/><path d="M24 12v30" stroke="#ffd75e" stroke-width="3.5"/><path d="M24 12c-3-7-11-7-11-2s8 2 11 2c3 0 11 3 11-2s-8-5-11 2z" fill="none" stroke="#ffd75e" stroke-width="3"/></svg></i><div><b>עטיפת מתנות</b><span>ואריזת הזמנות</span></div></div><div class="duty" style="--o:4"><i class="dic"><svg viewBox="0 0 48 48"><path d="M6 16l18-8 18 8v18l-18 8-18-8z" fill="none" stroke="#ffd75e" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 16l18 8 18-8M24 24v18" fill="none" stroke="#ffd75e" stroke-width="3.5" stroke-linejoin="round"/></svg></i><div><b>אריזת מוצרים</b><span>בקרטונים למשלוח</span></div></div><div class="duty" style="--o:2"><i class="dic"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" fill="none" stroke="#ffd75e" stroke-width="3.5"/><path d="M6 24h36M24 6v36" stroke="#ffd75e" stroke-width="3.5"/><rect x="10" y="12" width="9" height="8" fill="#ffd75e"/><rect x="29" y="30" width="9" height="8" fill="#ffd75e"/></svg></i><div><b>סידור סחורה</b><span>ועבודות כלליות בחנות</span></div></div></div>
+<div class="jrow">
+<div class="jterm jt-a"><b>עבודה קבועה</b><span>ימים א׳–ה׳ · אחה״צ והערב</span></div>
+<div class="jcta">רוצים להצטרף?<br>פנו אלינו בחנות</div>
+<div class="jterm jt-b"><b>חשוב לנו במיוחד</b><span>אחריות, חריצות, סדר ומוסר עבודה</span></div>
+</div>
+</section>
 <section class="slide wa" data-dur="10">
 <div class="bubbles"></div>
 <div class="txt">
@@ -611,6 +694,9 @@ function choreo(s){choreoT.forEach(clearTimeout);choreoT=[];document.querySelect
     .finished.then(()=>c.animate([{transform:`translate(${sx}px,${sy}px) rotate(${rot}deg)`},{transform:`translate(${t.x}px,${t.y}px) rotate(0deg)`}],{duration:850,delay:1050-i*230,easing:'cubic-bezier(.6,0,.2,1.15)',fill:'both'}).finished).catch(()=>{});});
   choreoT.push(setTimeout(()=>{pile.classList.add('done');document.querySelectorAll('.pclone').forEach(e=>e.remove())},2850));
  },600))}
+ const jh=s.querySelector('.jobs .jhead');
+ if(jh){jh.getAnimations().forEach(a=>a.cancel());const r=stageXY(jh);const dx=960-(r.x+r.w/2),dy=500-(r.y+r.h/2);
+  jh.animate([{transform:`translate(${dx}px,${dy}px) scale(1.12)`},{transform:`translate(${dx}px,${dy}px) scale(1.12)`,offset:.77},{transform:'none'}],{duration:3900,easing:'cubic-bezier(.6,0,.25,1)',fill:'both'})}
  const gifts=s.querySelector('.gifts');
  if(gifts){choreoT.push(setTimeout(()=>{if(!s.classList.contains('on'))return;
   const box=stageXY(s.querySelector('.gbox'));const bx=box.x+box.w/2;
